@@ -66,7 +66,7 @@ namespace AbramovGlazkiSave
                 if (RButtonUp.IsChecked.Value)
                     currentagent = currentagent.OrderBy(p => p.Discount).ToList();
             }
-                
+            //ff
             if (AgentComboBox.SelectedIndex == 3)
             {
                 if (RButtonDown.IsChecked.Value)
