@@ -9,6 +9,5 @@
       Title="AddEditPage">
 
     <Grid>
-        <TextBlock Text="Hello!" FontSize="30" HorizontalAlignment="Center" VerticalAlignment="Center"></TextBlock>
     </Grid>
 </Page>
