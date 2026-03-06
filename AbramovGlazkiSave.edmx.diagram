@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="99e3ee0174104a0182baa429909d8a28" Name="Diagram1">
+      <Diagram DiagramId="01619f4b10844672a4d56fb6189e664f" Name="Diagram1">
         <EntityTypeShape EntityType="AbramovGlazkiSaveDBModel.Agent" Width="1.5" PointX="3" PointY="13.125" IsExpanded="true" />
         <EntityTypeShape EntityType="AbramovGlazkiSaveDBModel.AgentPriorityHistory" Width="1.5" PointX="5.25" PointY="16.75" IsExpanded="true" />
         <EntityTypeShape EntityType="AbramovGlazkiSaveDBModel.AgentType" Width="1.5" PointX="0.75" PointY="14.25" IsExpanded="true" />
@@ -18,7 +18,6 @@
         <EntityTypeShape EntityType="AbramovGlazkiSaveDBModel.ProductType" Width="1.5" PointX="0.75" PointY="4.25" IsExpanded="true" />
         <EntityTypeShape EntityType="AbramovGlazkiSaveDBModel.Shop" Width="1.5" PointX="5.25" PointY="19.5" IsExpanded="true" />
         <EntityTypeShape EntityType="AbramovGlazkiSaveDBModel.Supplier" Width="1.5" PointX="5.25" PointY="13.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="AbramovGlazkiSaveDBModel.sysdiagrams" Width="1.5" PointX="7.75" PointY="0.75" IsExpanded="true" />
         <AssociationConnector Association="AbramovGlazkiSaveDBModel.FK_Agent_AgentType" ManuallyRouted="false" />
         <AssociationConnector Association="AbramovGlazkiSaveDBModel.FK_AgentPriorityHistory_Agent" ManuallyRouted="false" />
         <AssociationConnector Association="AbramovGlazkiSaveDBModel.FK_ProductSale_Agent" ManuallyRouted="false" />

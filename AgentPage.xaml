@@ -14,6 +14,13 @@
             <RowDefinition></RowDefinition>
             <RowDefinition Height="auto"></RowDefinition>
         </Grid.RowDefinitions>
+        <WrapPanel Grid.Row="2" HorizontalAlignment="Right">
+            <Button Name="LeftDirButton" Content="&lt;" Width="20" Click="LeftDirButton_Click"></Button>
+            <TextBlock x:Name="PageNumbersTextBlock" VerticalAlignment="Center"/>
+            <WrapPanel x:Name="PagesPanel" Orientation="Horizontal" Margin="5"/>
+            <Button Name="RightDirButton" Content=">" Width="20" Click="RightDirButton_Click"></Button>
+            <TextBlock x:Name="RecordsInfoTextBlock" VerticalAlignment="Center" Margin="20,5,5,5"/>
+        </WrapPanel>
         <WrapPanel>
             <TextBox Name="TBoxSearch" FontSize="20" Width="250" Height="30" Margin="5" TextChanged="TBoxSearch_TextChanged"></TextBox>
             <ComboBox Name="AgentComboBox" Width="300" Height="30" Margin="5" SelectionChanged="AgentComboBox_SelectionChanged">
@@ -43,7 +50,7 @@
                 <TextBlock>ПАО</TextBlock>
             </ComboBox>
         </WrapPanel>
-
+        <Button Content="Добавить агента" HorizontalAlignment="Right" VerticalAlignment="Bottom"></Button>
         <ListView Name="AgentListView" Grid.Row="1">
             <ListView.ItemTemplate>
                 <DataTemplate>

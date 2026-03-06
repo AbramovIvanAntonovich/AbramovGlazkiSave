@@ -11,7 +11,7 @@ namespace AbramovGlazkiSave
 {
     using System;
     using System.Collections.Generic;
-    
+
     public partial class ProductSale
     {
         public int ID { get; set; }
@@ -19,10 +19,13 @@ namespace AbramovGlazkiSave
         public int ProductID { get; set; }
         public System.DateTime SaleDate { get; set; }
         public int ProductCount { get; set; }
-    public  decimal ProductSales { get
+        public decimal ProductSales
+        {
+            get
             {
                 return ProductCount * Product.MinCostForAgent;
-            } }
+            }
+        }
         public virtual Agent Agent { get; set; }
         public virtual Product Product { get; set; }
     }

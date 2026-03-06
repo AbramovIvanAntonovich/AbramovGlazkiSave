@@ -20,18 +20,65 @@ namespace AbramovGlazkiSave
     /// </summary>
     public partial class AgentPage : Page
     {
+        private List<Agent> _allServices;     
+        private int _currentPage = 1;           
+        private int _pageSize = 10;              
+        private int _totalPages;                 
+        private int _maxVisiblePages = 5;         
+        private void ShowPage()
+        {
+            _totalPages = (int)Math.Ceiling(_allServices.Count / (double)_pageSize);
+            _totalPages = _totalPages == 0 ? 1 : _totalPages;
+
+            if (_currentPage < 1) _currentPage = 1;
+            if (_currentPage > _totalPages) _currentPage = _totalPages;
+
+            int skip = (_currentPage - 1) * _pageSize;
+            AgentListView.ItemsSource = _allServices.Skip(skip).Take(_pageSize).ToList();
+
+            UpdateSimplePagination();
+        }
+        private void UpdateSimplePagination()
+        {
+            _totalPages = (int)Math.Ceiling(_allServices.Count / (double)_pageSize);
+            _totalPages = _totalPages == 0 ? 1 : _totalPages;
+
+            int skip = (_currentPage - 1) * _pageSize;
+            AgentListView.ItemsSource = _allServices.Skip(skip).Take(_pageSize).ToList();
+            PagesPanel.Children.Clear();
+
+            int startPage = Math.Max(1, _currentPage - _totalPages / 2);
+            int endPage = Math.Min(_totalPages, startPage + _totalPages - 1);
+
+            startPage = Math.Max(1, endPage - _totalPages + 1);
+            for (int i = startPage; i <= endPage; i++)
+            {
+                var pageButton = new Button
+                {
+                    Content = i.ToString(),
+                    Width = 30,
+                    Margin = new Thickness(2),
+                    Background = i == _currentPage ? Brushes.LightBlue : Brushes.LightGray
+                };
+
+                int page = i; 
+                pageButton.Click += (s, e) => { _currentPage = page; ShowPage(); };
+
+                PagesPanel.Children.Add(pageButton);
+            }
+            RecordsInfoTextBlock.Text = $"Записей: {_allServices.Count}, Страница {_currentPage} из {_totalPages}";
+        }
         public AgentPage()
         {
             InitializeComponent();
-            var currentagent = AbramovGlazkiSaveDBEntities.GetContext().Agent.ToList();
-            AgentListView.ItemsSource = currentagent;
+            var currentagent = AbramovGlazkiSaveDBEntities.GetContext().ProductType.ToList();
             AgentComboBox.SelectedIndex = 0;
             AgentTypeComboBox.SelectedIndex = 0;
             UpdateAgent();
         }
         private void UpdateAgent()
         {
-            
+
             var currentagent = AbramovGlazkiSaveDBEntities.GetContext().Agent.ToList();
             if (AgentTypeComboBox.SelectedIndex == 0)
                 currentagent = currentagent.ToList();
@@ -47,7 +94,10 @@ namespace AbramovGlazkiSave
                 currentagent = currentagent.Where(p => (p.AgentTypeString == "ООО")).ToList();
             if (AgentTypeComboBox.SelectedIndex == 6)
                 currentagent = currentagent.Where(p => (p.AgentTypeString == "ПАО")).ToList();
-            currentagent = currentagent.Where(p => (p.Title.ToLower().Contains(TBoxSearch.Text.ToLower()))|| (p.Phone.ToLower().Contains(TBoxSearch.Text.ToLower())) || (p.Email.ToLower().Contains(TBoxSearch.Text.ToLower())) || (p.currectphone.ToLower().Contains(TBoxSearch.Text.ToLower()))).ToList();
+            currentagent = currentagent.Where(p => (p.Title.ToLower().Contains(TBoxSearch.Text.ToLower()))|| 
+            (p.Phone.ToLower().Contains(TBoxSearch.Text.ToLower())) || 
+            (p.Email.ToLower().Contains(TBoxSearch.Text.ToLower())) || 
+            (p.currectphone.ToLower().Contains(TBoxSearch.Text.ToLower()))).ToList();
 
             if (AgentComboBox.SelectedIndex == 0)
                 AgentListView.ItemsSource = currentagent.ToList();
@@ -66,7 +116,6 @@ namespace AbramovGlazkiSave
                 if (RButtonUp.IsChecked.Value)
                     currentagent = currentagent.OrderBy(p => p.Discount).ToList();
             }
-            //ff
             if (AgentComboBox.SelectedIndex == 3)
             {
                 if (RButtonDown.IsChecked.Value)
@@ -76,6 +125,9 @@ namespace AbramovGlazkiSave
             }
                 
             AgentListView.ItemsSource = currentagent.ToList();
+            _allServices = currentagent.ToList();
+            _currentPage = 1;
+            ShowPage();
         }
         private void TBoxSearch_TextChanged(object sender, TextChangedEventArgs e)
         {
@@ -100,6 +152,23 @@ namespace AbramovGlazkiSave
         private void AgentTypeComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             UpdateAgent();
+        }
+
+        private void LeftDirButton_Click(object sender, RoutedEventArgs e)
+        {
+            _currentPage--;
+            ShowPage();
+        }
+
+        private void RightDirButton_Click(object sender, RoutedEventArgs e)
+        {
+            _currentPage++;
+            ShowPage();
+        }
+
+        private void ListPageBox_MouseUp(object sender, MouseButtonEventArgs e)
+        {
+
         }
     }
 }

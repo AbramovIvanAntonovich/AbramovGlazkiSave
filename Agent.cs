@@ -11,7 +11,7 @@ namespace AbramovGlazkiSave
 {
     using System;
     using System.Collections.Generic;
-    
+
     public partial class Agent
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
@@ -21,7 +21,7 @@ namespace AbramovGlazkiSave
             this.ProductSale = new HashSet<ProductSale>();
             this.Shop = new HashSet<Shop>();
         }
-    
+
         public int ID { get; set; }
         public int AgentTypeID { get; set; }
         public string Title { get; set; }
@@ -33,26 +33,33 @@ namespace AbramovGlazkiSave
         public string DirectorName { get; set; }
         public string INN { get; set; }
         public string KPP { get; set; }
-    public int SalesForYear { get
+        public int SalesForYear
+        {
+            get
             {
                 int sales = 0;
-                foreach(ProductSale productsale in ProductSale)
+                foreach (ProductSale productsale in ProductSale)
                 {
                     TimeSpan differencewithouttime = DateTime.Today.Date - productsale.SaleDate.Date;
-                    if ((int)differencewithouttime.TotalDays <=365)
-                         sales += productsale.ProductCount;
+                    if ((int)differencewithouttime.TotalDays <= 365)
+                        sales += productsale.ProductCount;
                 }
                 return sales;
             }
-        } 
-public decimal Sales { get
+        }
+        public decimal Sales
+        {
+            get
             {
                 decimal s = 0;
                 foreach (ProductSale p in ProductSale)
                     s += p.ProductSales;
                 return s;
-            } }
-        public int Discount { get
+            }
+        }
+        public int Discount
+        {
+            get
             {
                 if (this.Sales >= 500000)
                     return 25;
@@ -63,15 +70,18 @@ public decimal Sales { get
                 if (this.Sales >= 10000)
                     return 5;
                 return 0;
-            } }
+            }
+        }
         public string FonStyle
-        { get
+        {
+            get
             {
                 if (this.Discount >= 25)
                     return "LightGreen";
                 else
                     return "White";
-            } }
+            }
+        }
         public string AgentTypeString
         {
             get
@@ -79,14 +89,17 @@ public decimal Sales { get
                 return AgentType.Title;
             }
         }
-        public string currectphone { get
+        public string currectphone
+        {
+            get
             {
-                string CurrectPhone="+";
+                string CurrectPhone = "+";
                 for (int i = 0; i < Phone.Length; i++)
                     if ((this.Phone[i] == '0') || (this.Phone[i] == '1') || (this.Phone[i] == '2') || (this.Phone[i] == '3') || (this.Phone[i] == '4') || (this.Phone[i] == '5') || (this.Phone[i] == '6') || (this.Phone[i] == '8') || (this.Phone[i] == '7') || (this.Phone[i] == '9'))
                         CurrectPhone += this.Phone[i].ToString();
                 return CurrectPhone;
-            } }
+            }
+        }
         public virtual AgentType AgentType { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<AgentPriorityHistory> AgentPriorityHistory { get; set; }
