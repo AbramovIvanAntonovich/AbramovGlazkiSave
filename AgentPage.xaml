@@ -9,6 +9,87 @@
       Title="AgentPage" FontFamily="Century Gothic">
 
     <Grid>
-        <Button Name="BtnGo" Content="Вперёд" Click="BtnGo_Click"></Button>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"></RowDefinition>
+            <RowDefinition></RowDefinition>
+            <RowDefinition Height="auto"></RowDefinition>
+        </Grid.RowDefinitions>
+        <WrapPanel Grid.Row="2" HorizontalAlignment="Right">
+            <Button Name="LeftDirButton" Content="&lt;" Width="20" Click="LeftDirButton_Click"></Button>
+            <TextBlock x:Name="PageNumbersTextBlock" VerticalAlignment="Center"/>
+            <WrapPanel x:Name="PagesPanel" Orientation="Horizontal" Margin="5"/>
+            <Button Name="RightDirButton" Content=">" Width="20" Click="RightDirButton_Click"></Button>
+            <TextBlock x:Name="RecordsInfoTextBlock" VerticalAlignment="Center" Margin="20,5,5,5"/>
+        </WrapPanel>
+        <WrapPanel>
+            <TextBox Name="TBoxSearch" FontSize="20" Width="250" Height="30" Margin="5" TextChanged="TBoxSearch_TextChanged"></TextBox>
+            <ComboBox Name="AgentComboBox" Width="300" Height="30" Margin="5" SelectionChanged="AgentComboBox_SelectionChanged">
+                <TextBlock> Без сортировки</TextBlock>
+                <TextBlock> Сортировка по наименованию агента</TextBlock>
+                <TextBlock> Сортировка по размеру скидки агента</TextBlock>
+                <TextBlock> Сортировка по приоритету агента</TextBlock>
+            </ComboBox>
+            <StackPanel>
+                <WrapPanel>
+                    <RadioButton Name="RButtonDown" Checked="RButtonDown_Checked" GroupName="Sort"></RadioButton>
+                    <TextBlock Text="По убыванию" FontSize="20"></TextBlock>
+                </WrapPanel>
+                <WrapPanel>
+                    <RadioButton Name="RButtonUp" Checked="RButtonUp_Checked" GroupName="Sort"></RadioButton>
+                    <TextBlock Text="По возрастанию" FontSize="20"></TextBlock>
+
+                </WrapPanel>
+            </StackPanel>
+            <ComboBox Name="AgentTypeComboBox" Width="300" Height="30" Margin="5" SelectionChanged="AgentTypeComboBox_SelectionChanged">
+                <TextBlock>Без фильтрации по типу агента</TextBlock>
+                <TextBlock>ЗАО</TextBlock>
+                <TextBlock>МКК</TextBlock>
+                <TextBlock>МФО</TextBlock>
+                <TextBlock>ОАО</TextBlock>
+                <TextBlock>ООО</TextBlock>
+                <TextBlock>ПАО</TextBlock>
+            </ComboBox>
+        </WrapPanel>
+        <Button Content="Добавить агента" HorizontalAlignment="Right" VerticalAlignment="Bottom"></Button>
+        <ListView Name="AgentListView" Grid.Row="1">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Background="{Binding FonStyle}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition></RowDefinition>
+                            <RowDefinition></RowDefinition>
+                            <RowDefinition></RowDefinition>
+                            <RowDefinition></RowDefinition>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"></ColumnDefinition>
+                            <ColumnDefinition Width="500"></ColumnDefinition>
+                            <ColumnDefinition></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <Image Stretch="UniformToFill" Width="150" Grid.RowSpan="4">
+                            <Image.Source>
+                                <Binding Path="Logo">
+                                    <Binding.TargetNullValue>
+                                        <ImageSource>
+                                           /resurces/picture.png
+                                        </ImageSource>
+                                    </Binding.TargetNullValue>
+                                </Binding>
+                            </Image.Source>
+                        </Image>
+                        <WrapPanel Grid.Column="1">
+                            <TextBlock Text="{Binding AgentTypeString}" FontSize="24"></TextBlock>
+                            <TextBlock Text=" | " FontSize="24"></TextBlock>
+                            <TextBlock Text="{Binding Title}" FontSize="24"></TextBlock>
+                        </WrapPanel>
+                        <TextBlock Text="{Binding SalesForYear, StringFormat={}{0:0} продаж за год}" FontSize="20" Grid.Column="1" Grid.Row="1"></TextBlock>
+                        <TextBlock Text="{Binding Phone}" FontSize="20" Grid.Column="1" Grid.Row="2"></TextBlock>
+                        <TextBlock Text="{Binding Priority, StringFormat=Приоритет: {0}}" FontSize="20" Grid.Column="1" Grid.Row="3"></TextBlock>
+                        <TextBlock Text="{Binding Discount, StringFormat={}{0:0}%}" FontSize="30" Grid.Column="2" Grid.RowSpan="4" VerticalAlignment="Center"></TextBlock>
+
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
     </Grid>
 </Page>
