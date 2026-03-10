@@ -360,6 +360,18 @@
       <DependentUpon>AbramovGlazkiSave.edmx</DependentUpon>
       <LastGenOutput>AbramovGlazkiSave.cs</LastGenOutput>
     </Content>
+    <Resource Include="agents\ql43gq21cmnh72mi8hwjli50upuwhtqt.jpg" />
+    <Resource Include="agents\ee28c26c13c49cdbcdf62746fd6edb9a.jpg" />
+    <Resource Include="agents\maxresdefault %283%29.jpg" />
+    <Resource Include="agents\orig.jpg" />
+    <Resource Include="agents\photo_2026-02-07_12-15-42.jpg" />
+    <Resource Include="agents\photo_2026-03-09_11-59-52.jpg" />
+    <Resource Include="agents\token_1.png" />
+    <Resource Include="agents\unnamed.jpg" />
+    <Resource Include="agents\одиннадцать.jpg" />
+    <Resource Include="agents\0b59a0cf9a42ae4f3aef424cf6fbd6b5.jpg" />
+    <Resource Include="agents\3566103.png" />
+    <Resource Include="agents\5tezQAweLHG56sDvCM5DVA.jpeg" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

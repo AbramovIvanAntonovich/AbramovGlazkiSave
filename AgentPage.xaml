@@ -49,9 +49,10 @@
                 <TextBlock>ООО</TextBlock>
                 <TextBlock>ПАО</TextBlock>
             </ComboBox>
+
+            <Button Content="Добавить агента" HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="Button_Click"></Button>
         </WrapPanel>
-        <Button Content="Добавить агента" HorizontalAlignment="Right" VerticalAlignment="Bottom"></Button>
-        <ListView Name="AgentListView" Grid.Row="1">
+        <ListView Name="AgentListView" Grid.Row="1" IsVisibleChanged="AgentListView_IsVisibleChanged" SelectionMode="Extended">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <Grid Background="{Binding FonStyle}">
@@ -66,12 +67,12 @@
                             <ColumnDefinition Width="500"></ColumnDefinition>
                             <ColumnDefinition></ColumnDefinition>
                         </Grid.ColumnDefinitions>
-                        <Image Stretch="UniformToFill" Width="150" Grid.RowSpan="4">
+                        <Image Stretch="UniformToFill" Width="150" Height="150" Grid.RowSpan="4">
                             <Image.Source>
                                 <Binding Path="Logo">
                                     <Binding.TargetNullValue>
                                         <ImageSource>
-                                           /resurces/picture.png
+                                            /resurces/picture.png
                                         </ImageSource>
                                     </Binding.TargetNullValue>
                                 </Binding>
@@ -86,7 +87,7 @@
                         <TextBlock Text="{Binding Phone}" FontSize="20" Grid.Column="1" Grid.Row="2"></TextBlock>
                         <TextBlock Text="{Binding Priority, StringFormat=Приоритет: {0}}" FontSize="20" Grid.Column="1" Grid.Row="3"></TextBlock>
                         <TextBlock Text="{Binding Discount, StringFormat={}{0:0}%}" FontSize="30" Grid.Column="2" Grid.RowSpan="4" VerticalAlignment="Center"></TextBlock>
-
+                        <Button Content="Редактировать" Name="EditButton" Click="EditButton_Click" Grid.Row="3" Grid.ColumnSpan="2" HorizontalAlignment="Right"></Button>
                     </Grid>
                 </DataTemplate>
             </ListView.ItemTemplate>
